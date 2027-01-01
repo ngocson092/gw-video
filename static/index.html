@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GenWay Video</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23f3b94f'/><path d='M12 9l12 7-12 7z' fill='%231d1503'/></svg>">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" type="module"></script>
+</head>
+<body>
+  <header>
+    <h1>GenWay Video</h1>
+    <div id="account" hidden>
+      <span id="credits"></span>
+      <button type="button" id="change-key" class="link">Đổi API key</button>
+    </div>
+  </header>
+
+  <form id="key-form" class="panel" hidden>
+    <label for="key">API key GenWay</label>
+    <p class="hint">Lấy ở <a href="https://console.genway.io/api" target="_blank" rel="noreferrer">console.genway.io/api</a>. Key chỉ lưu trên máy này.</p>
+    <div class="row">
+      <input id="key" type="password" autocomplete="off" required>
+      <button class="primary">Lưu key</button>
+      <button type="button" id="key-cancel" hidden>Hủy</button>
+    </div>
+    <p id="key-error" class="error" role="alert"></p>
+  </form>
+
+  <main id="main" hidden>
+    <form id="create" class="panel">
+      <label for="prompt">Prompt</label>
+      <textarea id="prompt" rows="9" placeholder="Tả cảnh quay: chủ thể, hành động, góc máy, ánh sáng, âm thanh…"></textarea>
+
+      <div id="refs-block">
+        <div class="label-row"><span class="label">Ảnh tham chiếu</span><span id="refs-count" class="hint"></span></div>
+        <div id="refs"></div>
+        <label id="drop">
+          <input id="files" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+          <span>Chọn ảnh, kéo thả hoặc dán vào đây</span>
+        </label>
+        <p class="hint">Bấm vào ảnh để chèn tên ảnh (<code>@Image1</code>) vào prompt.</p>
+      </div>
+      <p id="refs-none" class="hint" hidden>Model này không nhận ảnh tham chiếu.</p>
+
+      <div id="options">
+        <label class="wide">Model<select id="model"></select></label>
+      </div>
+
+      <p id="form-error" class="error" role="alert"></p>
+      <button id="submit" class="primary" disabled>Tạo video</button>
+    </form>
+
+    <div id="lists">
+      <section id="active-section" hidden>
+        <h2>Đang tạo <span id="active-count" class="count"></span></h2>
+        <div id="active"></div>
+      </section>
+      <section>
+        <h2>Video đã tạo</h2>
+        <p id="list-error" class="error" role="alert"></p>
+        <p id="empty" class="hint" hidden>Chưa có video nào. Nhập prompt rồi bấm Tạo video.</p>
+        <div id="done"></div>
+        <button type="button" id="more" hidden>Xem thêm</button>
+      </section>
+    </div>
+  </main>
+  <div id="toast" role="status"></div>
+</body>
+</html>

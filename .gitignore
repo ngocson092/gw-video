@@ -1,0 +1,7 @@
+# API key và dữ liệu chạy
+data/
+.env
+
+.venv/
+__pycache__/
+.pytest_cache/
